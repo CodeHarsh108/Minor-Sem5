@@ -12,8 +12,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useAuth } from '../../App';
 import axios from 'axios';
 import { toast } from 'sonner';
+import { API_BASE_URL as BACKEND_URL } from '../../utils/constants';
 
-const API_BASE_URL = 'http://localhost:8002/api/v1';
+const API_BASE_URL = BACKEND_URL;
 
 // Types based on your API response
 interface User {

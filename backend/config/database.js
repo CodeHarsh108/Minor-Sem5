@@ -4,11 +4,10 @@ require("dotenv").config();
 
 // Use Google Public DNS so MongoDB Atlas SRV records resolve correctly
 // (local router may not support DNS SRV queries)
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+if (!process.env.VERCEL) dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 
 
-console.log(process.env.DATA_BASE_URL)
 
 exports.connect = () => {
 	mongoose.connect(process.env.DATA_BASE_URL)

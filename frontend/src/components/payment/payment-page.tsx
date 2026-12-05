@@ -11,8 +11,9 @@ import { Separator } from '../ui/separator';
 import { Badge } from '../ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import axios from 'axios';
+import { API_BASE_URL as BACKEND_URL } from '../../utils/constants';
 
-const API_BASE_URL = 'http://localhost:8002/api/v1';
+const API_BASE_URL = BACKEND_URL;
 
 interface PaymentMethod {
   id: string;

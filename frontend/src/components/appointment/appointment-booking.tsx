@@ -14,8 +14,9 @@ import { Badge } from '../ui/badge';
 import { Separator } from '../ui/separator';
 import { useAuth } from '../../App';
 import axios from 'axios';
+import { API_BASE_URL as BACKEND_URL } from '../../utils/constants';
 
-const API_BASE_URL = 'http://localhost:8002/api/v1';
+const API_BASE_URL = BACKEND_URL;
 
 // Types based on your backend
 interface Doctor {

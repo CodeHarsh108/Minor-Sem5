@@ -20,8 +20,9 @@ import {
 } from '../ui/dialog';
 import { DoctorDashboard } from './doctor-dashboard';
 import { DoshaType, getDoshaDetails } from '../dosha/dosha-quiz';
+import { API_BASE_URL as BACKEND_URL } from '../../utils/constants';
 
-const API_BASE_URL = 'http://localhost:8002/api/v1';
+const API_BASE_URL = BACKEND_URL;
 
 // Types based on your backend response
 interface UserInfo {

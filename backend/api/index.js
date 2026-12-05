@@ -37,9 +37,13 @@ app.get("/", (req, res) => {
 	res.send("<h1> AyurSamhita- A complete HealthCare Platform </h1>")
 });
 
-// Listening to the server
-app.listen(PORT, () => {
-	console.log(`App is listening at ${PORT}`);
-});
+// Listening to the server (locally only — on Vercel the exported app is used as a serverless handler)
+if (!process.env.VERCEL) {
+	app.listen(PORT || 8002, () => {
+		console.log(`App is listening at ${PORT || 8002}`);
+	});
+}
+
+module.exports = app;
 
 // End of code.

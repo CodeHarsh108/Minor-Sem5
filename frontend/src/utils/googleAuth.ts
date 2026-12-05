@@ -1,6 +1,7 @@
 import axios from 'axios';
+import { API_BASE_URL as BACKEND_URL } from './constants';
 
-const API_BASE_URL = 'http://localhost:8002/api/v1';
+const API_BASE_URL = BACKEND_URL;
 
 export const handleGoogleAuth = async (token: string, accountType: string = 'Patient') => {
   try {
