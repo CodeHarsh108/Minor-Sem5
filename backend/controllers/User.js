@@ -329,9 +329,14 @@ exports.getMedicines = async (req, res) => {
       return res.status(400).json({ message: "Disease name is required" });
     }
 
-    const disease = await Disease.findOne({
-      disease: { $regex: diseaseName, $options: "i" },
-    });
+    // Escape regex metacharacters in user input, prefer an exact (case-insensitive) name match,
+    // then fall back to the shortest partial match (so "fever" finds "Fever", not "Dengue Fever").
+    const escaped = String(diseaseName).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    let disease = await Disease.findOne({ disease: { $regex: `^${escaped}$`, $options: "i" } });
+    if (!disease) {
+      const partial = await Disease.find({ disease: { $regex: escaped, $options: "i" } });
+      disease = partial.sort((a, b) => a.disease.length - b.disease.length)[0] || null;
+    }
 
     if (!disease) {
       return res.status(404).json({ message: "Disease not found" });

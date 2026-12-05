@@ -337,7 +337,7 @@ export const DoctorSearch: React.FC = () => {
           // Filter out doctors with null user data and ensure all fields are present
           const validDoctors = response.data.doctors
             .filter(doctor => doctor.user) // Remove doctors without user
-            .map((doctor, index) => ({ // Add default values
+            .map((doctor) => ({ // Add default values
               ...doctor,
               specialization: doctor.specialization || 'General Medicine',
               experience: doctor.experience || 0,
@@ -346,7 +346,10 @@ export const DoctorSearch: React.FC = () => {
               certification: doctor.certification || '',
               availableDays: doctor.availableDays || ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
               availableTimeSlot: doctor.availableTimeSlot || { start: '09:00', end: '17:00' },
-              doctorType: (index < 7 ? 'homeopathic' : 'allopathic') as 'homeopathic' | 'allopathic'
+              // Natural-medicine practitioners (Ayurveda, Homeopathy, Unani, Siddha, Naturopathy) vs modern medicine
+              doctorType: (/ayurved|bams|bhms|homeopath|unani|bums|siddha|bsms|naturopath|bnys|panchakarma/i
+                .test(`${doctor.specialization || ''} ${doctor.degrees || ''}`)
+                ? 'homeopathic' : 'allopathic') as 'homeopathic' | 'allopathic'
             }));
 
           setDoctors(validDoctors);
@@ -511,7 +514,7 @@ export const DoctorSearch: React.FC = () => {
           >
             <span style={{ fontSize:32 }}>🌿</span>
             <span style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:15,
-              color: selectedDoctorType === 'homeopathic' ? '#4ade80' : '#bfdbfe' }}>Homeopathic</span>
+              color: selectedDoctorType === 'homeopathic' ? '#4ade80' : '#bfdbfe' }}>Natural Medicine</span>
             <span style={{ fontFamily:"'DM Sans',sans-serif", fontSize:12,
               color:'rgba(191,219,254,0.5)' }}>
               {doctors.filter(d => d.doctorType === 'homeopathic').length} doctors • Natural healing
@@ -678,7 +681,7 @@ export const DoctorSearch: React.FC = () => {
                     fontSize:11, fontWeight:700, fontFamily:"'DM Sans',sans-serif",
                     display:'flex', alignItems:'center', gap:4 }}>
                     {doctor.doctorType === 'homeopathic' ? '🌿' : '💊'}
-                    {doctor.doctorType === 'homeopathic' ? 'Homeopathic' : 'Allopathic'}
+                    {doctor.doctorType === 'homeopathic' ? 'Natural Medicine' : 'Allopathic'}
                   </span>
                   <span style={{ padding:'3px 10px', borderRadius:20, background:'rgba(37,99,235,0.25)',
                     color:'#93c5fd', fontSize:11, fontWeight:600, fontFamily:"'DM Sans',sans-serif" }}>
