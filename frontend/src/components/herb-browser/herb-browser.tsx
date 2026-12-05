@@ -31,8 +31,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '../ui/dialog';
+import { API_BASE_URL as BACKEND_URL } from '../../utils/constants';
 
-const API_BASE_URL = 'http://localhost:8002/api/v1';
+const API_BASE_URL = BACKEND_URL;
 
 // Backend response interface
 interface MedicineResponse {

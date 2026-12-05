@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { BookOpen, Menu, X, User, LogOut, ArrowLeft } from 'lucide-react';
+import { BookOpen, Menu, X, User, LogOut, ArrowLeft, MessageCircle } from 'lucide-react';
 import axios from 'axios';
 
 // Import components
@@ -15,11 +15,14 @@ import { AppointmentBooking } from './components/appointment/appointment-booking
 import { PaymentPage } from './components/payment/payment-page';
 import { UserDashboard } from './components/dashboard/user-dashboard';
 import { DoshaQuiz } from './components/dosha/dosha-quiz';
+import { FaqChatbot } from './components/faq/faq-chatbot';
+import { MedicineStore } from './components/store/medicine-store';
 import { Button } from './components/ui/button';
 import { Avatar, AvatarFallback } from './components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './components/ui/dropdown-menu';
+import { API_BASE_URL as BACKEND_URL } from './utils/constants';
 
-const API_BASE_URL = 'http://localhost:8002/api/v1';
+const API_BASE_URL = BACKEND_URL;
 const GOOGLE_CLIENT_ID = '172222448657-8qanqq7lktmbl11t9431sjoujk73254k.apps.googleusercontent.com';
 
 // User interface matching your backend
@@ -89,7 +92,7 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     axios.defaults.withCredentials = true;
     // NOTE: Do NOT set axios.defaults.baseURL here — it causes path doubling
     // when components use relative paths like '/api/v1/...'.
-    // All components must use full URLs: 'http://localhost:8002/api/v1/...'
+    // All components must use full URLs: `${BACKEND_URL}/...`
 
     // Check for existing session on app load
     checkAuthStatus();
@@ -545,7 +548,7 @@ const Navigation: React.FC = () => {
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex" style={{ gap: 32, alignItems: 'center' }}>
-            {[{ to: '/', label: 'Home' }, { to: '/herbs', label: 'Herbs' }, { to: '/doctors', label: 'Doctors' },
+            {[{ to: '/', label: 'Home' }, { to: '/herbs', label: 'Herbs' }, { to: '/doctors', label: 'Doctors' }, { to: '/store', label: 'Store' }, { to: '/faq', label: 'FAQ' },
               ...(user ? [{ to: '/dashboard', label: 'Dashboard' }] : [])].map(({ to, label }) => (
               <Link key={to} to={to}
                 style={location.pathname === to ? activeLinkStyle : linkStyle}
@@ -629,7 +632,7 @@ const Navigation: React.FC = () => {
                   display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, padding: '10px 16px', width: '100%' }}
               ><ArrowLeft size={16} /> Back</button>
             )}
-            {[{ to: '/', label: 'Home' }, { to: '/herbs', label: 'Herbs' }, { to: '/doctors', label: 'Doctors' },
+            {[{ to: '/', label: 'Home' }, { to: '/herbs', label: 'Herbs' }, { to: '/doctors', label: 'Doctors' }, { to: '/store', label: 'Store' }, { to: '/faq', label: 'FAQ' },
               ...(user ? [{ to: '/dashboard', label: 'Dashboard' }] : [])].map(({ to, label }) => (
               <Link key={to} to={to}
                 style={{ ...linkStyle, display: 'block', padding: '10px 16px',
@@ -791,6 +794,8 @@ export default function App() {
                     }
                   />
                   <Route path="/herbs" element={<HerbBrowser />} />
+                  <Route path="/store" element={<MedicineStore />} />
+                  <Route path="/faq" element={<FaqChatbot />} />
                   <Route path="/doctors" element={<DoctorSearch />} />
                   <Route
                     path="/appointment/:doctorId"

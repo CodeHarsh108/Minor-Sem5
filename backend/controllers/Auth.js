@@ -158,7 +158,7 @@ exports.login = async (req, res) => {
       .cookie("access_token", token, { 
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         maxAge: 8 * 60 * 60 * 1000 // 8 hours
       })
       .status(200)
@@ -236,8 +236,8 @@ exports.doctorLogin = async (req, res) => {
     res
       .cookie("access_token", token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         maxAge: 8 * 60 * 60 * 1000,
       })
       .status(200)
@@ -343,7 +343,7 @@ exports.googleAuth = async (req, res) => {
       .cookie("access_token", token, { 
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         maxAge: 8 * 60 * 60 * 1000 // 8 hours
       })
       .status(200)
@@ -385,7 +385,11 @@ exports.googleAuth = async (req, res) => {
 
 exports.logout = async (req, res) => {
   try {
-    res.clearCookie("access_token");
+    res.clearCookie("access_token", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    });
     res.status(200).json({ 
       success: true,
       message: "User has been logged out successfully!" 

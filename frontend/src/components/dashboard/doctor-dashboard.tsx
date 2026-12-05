@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
+import { generatePatientReportPDF } from '../../utils/pdfGenerator';
 import {
   Calendar, Clock, Video, Phone, Mail, Award, Stethoscope,
   Users, ChevronDown, ChevronUp, X, Plus, Leaf, User,
@@ -9,8 +10,9 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../App';
 import axios from 'axios';
+import { API_BASE_URL as BACKEND_URL } from '../../utils/constants';
 
-const API = 'http://localhost:8002/api/v1';
+const API = BACKEND_URL;
 
 /* ─── Types ─── */
 interface PatientUser {
@@ -355,6 +357,7 @@ export const DoctorDashboard: React.FC = () => {
                     onOpenCollab={() => { setCollabModalId(apt._id); setDoctorSearch(''); }}
                     onRemoveCollab={(did) => handleRemoveCollab(apt._id, did)}
                     isCollab={false}
+                    doctorName={doctorName}
                   />
                 ))}
               </div>
@@ -383,6 +386,7 @@ export const DoctorDashboard: React.FC = () => {
                     onOpenCollab={() => {}}
                     onRemoveCollab={() => {}}
                     isCollab={true}
+                    doctorName={doctorName}
                   />
                 ))}
               </div>
@@ -508,7 +512,8 @@ const AppointmentCard: React.FC<{
   onOpenCollab: () => void;
   onRemoveCollab: (doctorId: string) => void;
   isCollab: boolean;
-}> = ({ apt, isExpanded, patientDetail, loadingPatient, onExpand, onOpenCollab, onRemoveCollab, isCollab }) => {
+  doctorName: string;
+}> = ({ apt, isExpanded, patientDetail, loadingPatient, onExpand, onOpenCollab, onRemoveCollab, isCollab, doctorName }) => {
   const p = apt.patient;
   const upcoming = isUpcoming(apt.date);
 
@@ -666,7 +671,27 @@ const AppointmentCard: React.FC<{
               Loading patient details…
             </div>
           ) : (
-            <PatientDetails patient={p} profile={patientDetail}/>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 12 }}>
+                <h4 style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:14, color:'#bfdbfe',
+                  margin:0, display:'flex', alignItems:'center', gap:8 }}>
+                  <FileText size={16} color="#60a5fa"/> Patient Medical Information
+                </h4>
+                <button
+                  onClick={() => generatePatientReportPDF(apt, patientDetail, doctorName)}
+                  className="action-btn"
+                  style={{
+                    display:'flex', alignItems:'center', gap:6, padding:'8px 16px',
+                    background:'linear-gradient(135deg,#10b981,#059669)', border:'none', borderRadius:50,
+                    color:'#fff', fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:12,
+                    cursor: 'pointer', boxShadow: '0 4px 12px rgba(16,185,129,0.2)'
+                  }}
+                >
+                  <FileText size={13}/> Download PDF Report
+                </button>
+              </div>
+              <PatientDetails patient={p} profile={patientDetail}/>
+            </div>
           )}
         </div>
       )}
@@ -690,10 +715,6 @@ const DetailItem: React.FC<{ icon: React.ReactNode; label: string; value?: strin
 
 const PatientDetails: React.FC<{ patient: PatientUser; profile?: PatientProfile }> = ({ patient, profile }) => (
   <div>
-    <h4 style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:14, color:'#bfdbfe',
-      margin:'0 0 14px', display:'flex', alignItems:'center', gap:8 }}>
-      <FileText size={16} color="#60a5fa"/> Patient Medical Information
-    </h4>
     <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))', gap:10 }}>
       {patient?.bloodGroup && (
         <DetailItem icon={<Heart size={14}/>} label="Blood Group" value={patient.bloodGroup} accent="239,68,68"/>

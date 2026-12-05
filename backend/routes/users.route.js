@@ -4,6 +4,7 @@ const {
   updateDoctorProfile,
   getAllDoctors,
   getMedicines,
+  getAllMedicines,
   searchDoctors,
   deleteDoctor,
   deletePatient,
@@ -26,6 +27,7 @@ router.get("/doctor/:userId", getDoctorByUserId);
 
 // Medicine routes
 router.get("/medicines", getMedicines);
+router.get("/all-medicines", getAllMedicines);
 
 // Doctor search and management
 router.get("/search-doctors", searchDoctors);

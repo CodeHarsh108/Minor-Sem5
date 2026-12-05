@@ -348,6 +348,53 @@ exports.getMedicines = async (req, res) => {
   }
 };
 
+exports.getAllMedicines = async (req, res) => {
+  try {
+    const diseases = await Disease.find({});
+    const medicines = [];
+    const seen = new Set();
+
+    diseases.forEach((doc) => {
+      const diseaseName = doc.disease;
+
+      if (doc.Allopathic && Array.isArray(doc.Allopathic)) {
+        doc.Allopathic.forEach((med) => {
+          const key = `${med}__allopathic`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            medicines.push({
+              id: key.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
+              name: med,
+              type: "allopathic",
+              disease: diseaseName,
+            });
+          }
+        });
+      }
+
+      if (doc.Ayurvedic && Array.isArray(doc.Ayurvedic)) {
+        doc.Ayurvedic.forEach((med) => {
+          const key = `${med}__ayurvedic`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            medicines.push({
+              id: key.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase(),
+              name: med,
+              type: "ayurvedic",
+              disease: diseaseName,
+            });
+          }
+        });
+      }
+    });
+
+    return res.json({ medicines, total: medicines.length });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
 exports.searchDoctors = async (req, res) => {
   try {
     const { firstName, lastName, specialization } = req.query;
