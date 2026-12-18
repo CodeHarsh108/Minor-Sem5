@@ -1,11 +1,13 @@
+# AyurSamhita — Frontend
 
-  # Complete React Web Application
+React + TypeScript + Vite app for AyurSamhita.
 
-  This is a code bundle for Complete React Web Application. The original project is available at https://www.figma.com/design/QlJvuRAHrg8nMS3fanLDYk/Complete-React-Web-Application.
+Full setup (backend, database, sample data): see the [main README](../README.md).
 
-  ## Running the code
+```bash
+npm install
+npm run dev      # http://localhost:3000, expects the API on http://localhost:8002
+npm run build    # production build into build/
+```
 
-  Run `npm i` to install the dependencies.
-
-  Run `npm run dev` to start the development server.
-  
+Backend address: set `VITE_BACKEND_URL` (see `.env.example`). If it isn't set, the app uses `http://localhost:8002/api/v1`.

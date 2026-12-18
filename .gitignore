@@ -1,0 +1,18 @@
+# Dependencies (each app installs its own: backend/, frontend/)
+node_modules/
+
+# Secrets — never commit real .env files (templates are in .env.example)
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
